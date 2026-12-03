@@ -48,8 +48,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (!is_string($atual) || !is_string($nova) || !is_string($confirmar)) {
             $erroSenha = 'Dados inválidos.';
-        } elseif (strlen($nova) < 8 || strlen($nova) > 4096) {
-            $erroSenha = 'A nova senha deve ter no mínimo 8 caracteres.';
+        } elseif (!senha_forte($nova)) {
+            $erroSenha = REGRA_SENHA;
         } elseif ($nova !== $confirmar) {
             $erroSenha = 'A confirmação não é igual à nova senha.';
         } elseif (usuario_autenticar($conexao, $usuario['email'], $atual) === null) {
@@ -112,8 +112,9 @@ require dirname(__DIR__) . '/includes/cabecalho.php';
             <input type="password" id="senha_atual" name="senha_atual" maxlength="4096" required>
         </div>
         <div class="campo">
-            <label for="senha_nova">Nova senha (mínimo de 8 caracteres)</label>
+            <label for="senha_nova">Nova senha</label>
             <input type="password" id="senha_nova" name="senha_nova" minlength="8" maxlength="4096" required>
+            <small>Mínimo de 8 caracteres, com letra maiúscula, letra minúscula, número e símbolo.</small>
         </div>
         <div class="campo">
             <label for="senha_confirmar">Confirmar nova senha</label>

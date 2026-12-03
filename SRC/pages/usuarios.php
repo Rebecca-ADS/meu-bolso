@@ -50,10 +50,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $erro = 'Escolha um nível válido.';
             } elseif (
                 $nomeNovo === '' || mb_strlen($nomeNovo, 'UTF-8') > 100 ||
-                !filter_var($emailNovo, FILTER_VALIDATE_EMAIL) || mb_strlen($emailNovo, 'UTF-8') > 150 ||
-                strlen($senhaNova) < 8 || strlen($senhaNova) > 4096
+                !filter_var($emailNovo, FILTER_VALIDATE_EMAIL) || mb_strlen($emailNovo, 'UTF-8') > 150
             ) {
-                $erro = 'Confira o nome, o e-mail e a senha (mínimo de 8 caracteres).';
+                $erro = 'Confira o nome e o e-mail.';
+            } elseif (!senha_forte($senhaNova)) {
+                $erro = REGRA_SENHA;
             } elseif (usuario_cadastrar($conexao, $nomeNovo, $emailNovo, $senhaNova, (int) $nivelNovo)) {
                 $_SESSION['flash'] = 'Usuário cadastrado com sucesso.';
                 header('Location: usuarios.php');
@@ -120,7 +121,7 @@ require dirname(__DIR__) . '/includes/cabecalho.php';
             <input type="email" id="email" name="email" maxlength="150" value="<?= e($emailNovo) ?>" required>
         </div>
         <div class="campo">
-            <label for="senha">Senha (mín. 8)</label>
+            <label for="senha">Senha forte (8+, Aa1@)</label>
             <input type="password" id="senha" name="senha" minlength="8" maxlength="4096" required>
         </div>
         <div class="campo">
@@ -135,6 +136,7 @@ require dirname(__DIR__) . '/includes/cabecalho.php';
         </div>
         <button type="submit">Cadastrar</button>
     </form>
+    <p><small><?= e(REGRA_SENHA) ?></small></p>
 </section>
 
 <div class="tabela">

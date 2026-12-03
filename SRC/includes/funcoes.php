@@ -29,3 +29,17 @@ function csrf_valido($token): bool
         && isset($_SESSION['csrf_token'])
         && hash_equals($_SESSION['csrf_token'], $token);
 }
+
+// Regra de senha forte: 8 a 4096 caracteres, com maiúscula, minúscula, número e símbolo
+const REGRA_SENHA = 'A senha deve ter no mínimo 8 caracteres, com letra maiúscula, letra minúscula, número e símbolo.';
+
+function senha_forte($senha): bool
+{
+    return is_string($senha)
+        && strlen($senha) >= 8
+        && strlen($senha) <= 4096
+        && preg_match('/[A-Z]/', $senha) === 1
+        && preg_match('/[a-z]/', $senha) === 1
+        && preg_match('/[0-9]/', $senha) === 1
+        && preg_match('/[^A-Za-z0-9]/', $senha) === 1;
+}

@@ -27,10 +27,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (
             $nome === '' || mb_strlen($nome, 'UTF-8') > 100 ||
-            !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email, 'UTF-8') > 150 ||
-            strlen($senha) < 8 || strlen($senha) > 4096
+            !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email, 'UTF-8') > 150
         ) {
-            $mensagem = 'Confira o nome, o e-mail e a senha (mínimo de 8 caracteres).';
+            $mensagem = 'Confira o nome e o e-mail.';
+        } elseif (!senha_forte($senha)) {
+            $mensagem = REGRA_SENHA;
         } elseif ($senha !== $confirmar) {
             $mensagem = 'As senhas não coincidem.';
         } elseif (usuario_cadastrar($conexao, $nome, $email, $senha, NIVEL_USUARIO)) {
@@ -63,8 +64,9 @@ require dirname(__DIR__) . '/includes/cabecalho.php';
             <input type="email" id="email" name="email" maxlength="150" value="<?= e($email) ?>" required>
         </div>
         <div class="campo">
-            <label for="senha">Senha (mínimo de 8 caracteres)</label>
+            <label for="senha">Senha</label>
             <input type="password" id="senha" name="senha" minlength="8" maxlength="4096" required>
+            <small>Mínimo de 8 caracteres, com letra maiúscula, letra minúscula, número e símbolo.</small>
         </div>
         <div class="campo">
             <label for="confirmar_senha">Confirmar senha</label>
