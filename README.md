@@ -37,7 +37,7 @@ PHP 8 procedural (sem orientação a objetos), MySQLi com Prepared Statements, M
 - Sessão regenerada no login e destruída no logout
 - Upload de imagens validado: tamanho máximo de 2 MB, tipo real do arquivo (JPG, PNG ou WEBP), nome aleatório e bloqueio de execução de PHP na pasta uploads
 - Controle de acesso por nível em todas as páginas
-- - Senha forte obrigatória: mínimo de 8 caracteres, com letra maiúscula, letra minúscula, número e símbolo (ex.: Teste@2026). Senhas fracas são recusadas no cadastro, na criação de usuário pelo administrador e na troca de senha. O armazenamento usa hash SHA-256 com salt baseado no login.
+- Senha forte obrigatória: mínimo de 8 caracteres, com letra maiúscula, letra minúscula, número e símbolo (ex.: Teste@2026). Senhas fracas são recusadas no cadastro, na criação de usuário pelo administrador e na troca de senha. O armazenamento usa hash SHA-256 com salt baseado no login.
 
 ## Instalação (XAMPP)
 
