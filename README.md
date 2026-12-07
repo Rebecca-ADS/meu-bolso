@@ -3,7 +3,7 @@
 Sistema web de controle financeiro pessoal, desenvolvido em **PHP procedural** com **MySQL/MariaDB**, como projeto da Curricularização da Extensão (Análise e Desenvolvimento de Sistemas, 4º semestre).
 
 - Repositório: https://github.com/Rebecca-ADS/meu-bolso
-- Autoria: Rebecca-ADS (incluir aqui o nome completo de todos os integrantes do grupo)
+- Autoria: Rebecca-ADS 
 
 ## Funcionalidades
 
